@@ -1,0 +1,45 @@
+<section class="product-page">
+  <div class="page-header">
+    <h1>Products</h1>
+
+    @if (hasSearch()) {
+      <button class="reset-btn" type="button" (click)="clearSearch()">Clear search</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (hasSearch()) {
+    <div class="grid">
+      @for (product of searchResults(); track product.id) {
+        <app-product-card [product]="product" (add)="onAddToCart($event)"> </app-product-card>
+      } @empty {
+        <p>No products found.</p>
+      }
+    </div>
+  } @else {
+    @for (category of categories(); track category) {
+      <section class="category-block">
+        <div class="category-header">
+          <h2 class="category-title">{{ category }}</h2>
+
+          <div class="actions">
+            <button type="button" (click)="next(category)">Next</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          @for (product of getVisibleProducts(category); track product.id) {
+            <app-product-card [product]="product" (add)="onAddToCart($event)"> </app-product-card>
+          }
+        </div>
+      </section>
+    }
+  }
+</section>
