@@ -8,5 +8,7 @@
 
   <p class="price">{{ product().price }} $</p>
 
-  <button class="btn btn-primary" (click)="addToCart()">Add to Cart</button>
+  <button class="btn btn-primary" (click)="addToCart()">
+    {{ 'PRODUCTS.ADD_TO_CART' | translate }}
+  </button>
 </div>

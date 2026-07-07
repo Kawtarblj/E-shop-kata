@@ -1,0 +1,72 @@
+<section class="auth-page">
+  <div class="auth-panel">
+    @if (isAuthenticated()) {
+      <div class="auth-state">
+        <p class="eyebrow">Connected account</p>
+        <h1>Hello, {{ displayName() }}</h1>
+        <p class="muted">{{ user()?.email }}</p>
+
+        <div class="actions">
+          <button type="button" class="secondary" (click)="logout()">Logout</button>
+          <a class="primary-link" routerLink="/products">View products</a>
+        </div>
+      </div>
+    } @else {
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="login()">
+        <p class="eyebrow">Authentication</p>
+        <h1>Login</h1>
+
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            formControlName="email"
+            required
+          />
+        </label>
+        @if (form.get('email')?.touched && form.get('email')?.invalid) {
+          <p class="error-message">
+            @if (form.get('email')?.hasError('required')) {
+              Email is required
+            } @else if (form.get('email')?.hasError('email')) {
+              Please enter a valid email
+            }
+          </p>
+        }
+
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            formControlName="password"
+            required
+            minlength="4"
+          />
+        </label>
+        @if (form.get('password')?.touched && form.get('password')?.invalid) {
+          <p class="error-message">
+            @if (form.get('password')?.hasError('required')) {
+              Password is required
+            } @else if (form.get('password')?.hasError('minlength')) {
+              Password must be at least 4 characters
+            } @else if (form.get('password')?.hasError('noUppercaseStart')) {
+              Password must start with an uppercase letter
+            } @else if (form.get('password')?.hasError('noDigit')) {
+              Password must contain at least one digit
+            }
+          </p>
+        }
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        <button type="submit" [disabled]="form.invalid">Login</button>
+      </form>
+    }
+  </div>
+</section>

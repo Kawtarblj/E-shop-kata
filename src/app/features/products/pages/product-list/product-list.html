@@ -1,14 +1,23 @@
 <section class="product-page">
+  @if (showWelcome()) {
+    <div class="welcome-popin">
+      <strong>{{ 'PRODUCTS.WELCOME' | translate:{ name: welcomeName() } }}</strong>
+      <p>{{ 'PRODUCTS.WELCOME_SUBTITLE' | translate }}</p>
+    </div>
+  }
+
   <div class="page-header">
-    <h1>Products</h1>
+    <h1>{{ 'PRODUCTS.TITLE' | translate }}</h1>
 
     @if (hasSearch()) {
-      <button class="reset-btn" type="button" (click)="clearSearch()">Clear search</button>
+      <button class="reset-btn" type="button" (click)="clearSearch()">
+        {{ 'PRODUCTS.CLEAR_SEARCH' | translate }}
+      </button>
     }
   </div>
 
   @if (loading()) {
-    <p>Loading...</p>
+    <p>{{ 'COMMON.LOADING' | translate }}</p>
   }
 
   @if (error()) {
@@ -20,7 +29,7 @@
       @for (product of searchResults(); track product.id) {
         <app-product-card [product]="product" (add)="onAddToCart($event)"> </app-product-card>
       } @empty {
-        <p>No products found.</p>
+        <p>{{ 'PRODUCTS.NO_RESULTS' | translate }}</p>
       }
     </div>
   } @else {
@@ -30,7 +39,9 @@
           <h2 class="category-title">{{ category }}</h2>
 
           <div class="actions">
-            <button type="button" (click)="next(category)">Next</button>
+            <button type="button" (click)="next(category)">
+              {{ 'COMMON.NEXT' | translate }}
+            </button>
           </div>
         </div>
 

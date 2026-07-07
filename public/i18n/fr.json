@@ -1,0 +1,46 @@
+{
+  "COMMON": {
+    "SAVE": "Enregistrer",
+    "CANCEL": "Annuler",
+    "LOADING": "Chargement...",
+    "NEXT": "Suivant",
+  "SEARCH": "Rechercher",
+  "SEARCH_PLACEHOLDER": "Rechercher..."
+  },
+  "AUTH": {
+    "LOGIN": "Connexion",
+    "LOGOUT": "Déconnexion",
+    "EMAIL": "Email",
+    "PASSWORD": "Mot de passe",
+    "SUBMIT": "Se connecter"
+  },
+  "PRODUCTS": {
+    "TITLE": "Nos produits",
+    "ADD_TO_CART": "Ajouter au panier",
+    "WELCOME": "Bonjour {{name}} !",
+    "WELCOME_SUBTITLE": "Bienvenue dans votre boutique. Vos produits vous attendent.",
+    "CLEAR_SEARCH": "Effacer la recherche",
+    "NO_RESULTS": "Aucun produit trouvé."
+  },
+  "CART": {
+    "TITLE": "Mon panier",
+    "EMPTY": "Votre panier est vide",
+    "CHECKOUT": "Commander",
+      "PRODUCT": "Produit",
+  "PRICE": "Prix",
+  "QTY": "Qté",
+  "TOTAL": "Total",
+  "ITEMS": "Articles",
+  "PRODUCTS_LIST": "Liste des produits",
+  "CLEAR": "Vider le panier"
+  },
+  "NAV": {
+  "PRODUCTS": "Produits",
+  "CART": "Panier"
+},
+"FOOTER": {
+  "COPYRIGHT": "{{year}} Mon E-shop App."
+}
+
+  
+}

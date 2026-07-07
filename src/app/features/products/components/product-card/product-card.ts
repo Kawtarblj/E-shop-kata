@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../models/product.model';
-
+import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-product-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,TranslatePipe ],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
 })

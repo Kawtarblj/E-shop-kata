@@ -1,28 +1,40 @@
-<header class="header">
-  <h1>{{ title() }}</h1>
+@if (!isAuthPage()) {
+  <header class="header">
+    <h1>{{ title() }}</h1>
 
-  <div class="search-container">
-    <input
-      type="text"
-      placeholder="Search..."
-      [(ngModel)]="searchTerm"
-      (keyup.enter)="onSearch()"
-    />
-    <button class="search-btn" type="button" (click)="onSearch()">Search</button>
-  </div>
+    <div class="search-container">
+      <input
+        type="text"
+        [placeholder]="'COMMON.SEARCH_PLACEHOLDER' | translate"
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+      />
+      <button class="search-btn" type="button" (click)="onSearch()">
+        {{ 'COMMON.SEARCH' | translate }}
+      </button>
+    </div>
 
-  <nav class="nav">
-    <a routerLink="/products" routerLinkActive="active">Products</a>
-    <a routerLink="/cart" routerLinkActive="active">
-      Cart <span class="badge">{{ cartCount() }}</span>
-    </a>
-  </nav>
-</header>
+    <nav class="nav">
+      <a routerLink="/products" routerLinkActive="active">{{ 'NAV.PRODUCTS' | translate }}</a>
+      <a routerLink="/cart" routerLinkActive="active">
+        {{ 'NAV.CART' | translate }} <span class="badge">{{ cartCount() }}</span>
+      </a>
+      @if (isAuthenticated()) {
+        <button class="nav-button" type="button" (click)="logout()">
+          {{ 'AUTH.LOGOUT' | translate }}
+        </button>
+      } @else {
+        <a routerLink="/auth" routerLinkActive="active">{{ 'AUTH.LOGIN' | translate }}</a>
+      }
+    </nav>
+    <app-language-switcher></app-language-switcher>
+  </header>
+}
 
 <main class="main">
   <router-outlet></router-outlet>
 </main>
 
 <footer class="footer">
-  <p>2026 My E-shop App.</p>
+  <p>{{ 'FOOTER.COPYRIGHT' | translate:{ year: currentYear } }}</p>
 </footer>

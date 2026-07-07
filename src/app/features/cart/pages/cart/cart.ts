@@ -1,11 +1,11 @@
 import { CommonModule, Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { CartService } from '../../services/cart.service';
-
+import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './cart.html',
   styleUrl: './cart.scss',
 })

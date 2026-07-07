@@ -1,0 +1,46 @@
+{
+  "COMMON": {
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "LOADING": "Loading...",
+    "NEXT": "Next",
+   
+  "SEARCH": "SEARCH",
+  "SEARCH_PLACEHOLDER": "Search..."
+  },
+  "AUTH": {
+    "LOGIN": "Login",
+    "LOGOUT": "Logout",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "SUBMIT": "Sign in"
+  },
+  "PRODUCTS": {
+    "TITLE": "Our products",
+    "ADD_TO_CART": "Add to cart",
+    "WELCOME": "Hello {{name}}!",
+    "WELCOME_SUBTITLE": "Welcome to your shop. Your products are waiting.",
+    "CLEAR_SEARCH": "Clear search",
+    "NO_RESULTS": "No products found."
+  },
+  "CART": {
+    "TITLE": "My cart",
+    "EMPTY": "Your cart is empty",
+    "CHECKOUT": "Checkout",
+    "PRODUCT": "Product",
+  "PRICE": "Price",
+  "QTY": "Qty",
+  "TOTAL": "Total",
+  "ITEMS": "Items",
+  "PRODUCTS_LIST": "Products list",
+  "CLEAR": "Clear cart"
+  },
+  "NAV": {
+  "PRODUCTS": "Products",
+  "CART": "Cart"
+},
+"FOOTER": {
+  "COPYRIGHT": "{{year}} My E-shop App."
+}
+  
+}

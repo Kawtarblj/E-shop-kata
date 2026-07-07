@@ -1,16 +1,16 @@
 <section class="cart-page">
-  <h1>Shopping Cart</h1>
+  <h1>{{ 'CART.TITLE' | translate }}</h1>
 
   @if (cart.count() === 0) {
-    <p class="empty">Cart is empty</p>
+    <p class="empty">{{ 'CART.EMPTY' | translate }}</p>
   } @else {
     <table class="cart-table">
       <thead>
         <tr>
-          <th>Product</th>
-          <th>Price</th>
-          <th>Qty</th>
-          <th>Total</th>
+          <th>{{ 'CART.PRODUCT' | translate }}</th>
+          <th>{{ 'CART.PRICE' | translate }}</th>
+          <th>{{ 'CART.QTY' | translate }}</th>
+          <th>{{ 'CART.TOTAL' | translate }}</th>
           <th></th>
         </tr>
       </thead>
@@ -42,11 +42,14 @@
     </table>
 
     <div class="cart-footer">
-      <h2>Total: {{ cart.total() | number: '1.2-2' }} EUR | Items: {{ cart.count() }}</h2>
+      <h2>
+        {{ 'CART.TOTAL' | translate }}: {{ cart.total() | number: '1.2-2' }} EUR |
+        {{ 'CART.ITEMS' | translate }}: {{ cart.count() }}
+      </h2>
 
       <div class="actions">
-        <button type="button" (click)="goBack()">Products list</button>
-        <button type="button" (click)="cart.clear()">Clear Cart</button>
+        <button type="button" (click)="goBack()">{{ 'CART.PRODUCTS_LIST' | translate }}</button>
+        <button type="button" (click)="cart.clear()">{{ 'CART.CLEAR' | translate }}</button>
       </div>
     </div>
   }

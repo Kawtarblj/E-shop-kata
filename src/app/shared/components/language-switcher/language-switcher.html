@@ -1,0 +1,16 @@
+<div class="language-switcher">
+  <button
+    type="button"
+    class="lang-btn"
+    [class.active]="languageService.currentLang === 'fr'"
+    (click)="switch('fr')">
+    FR
+  </button>
+  <button
+    type="button"
+    class="lang-btn"
+    [class.active]="languageService.currentLang === 'en'"
+    (click)="switch('en')">
+    EN
+  </button>
+</div>

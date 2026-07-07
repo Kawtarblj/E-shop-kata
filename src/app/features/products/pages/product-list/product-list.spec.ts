@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
-import { ApiService } from '../../../../core/services/api.service';
+import { ApiService } from '@core/services/api.service';
 import { Product } from '../../models/product.model';
 import { ProductService } from '../../services/product.service';
 

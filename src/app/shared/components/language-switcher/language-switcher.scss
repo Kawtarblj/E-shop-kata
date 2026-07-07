@@ -1,0 +1,30 @@
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f50606;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: #1b0ed6;
+}
+
+.lang-btn.active {
+  background: #410ef8;
+  color: #fff;
+}

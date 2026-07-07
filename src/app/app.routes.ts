@@ -1,23 +1,36 @@
 import { Routes } from '@angular/router';
+import { authGuard, redirectLoggedInGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'products',
+    redirectTo: 'auth',
     pathMatch: 'full',
   },
 
   {
     path: 'products',
-    loadChildren: () => import('./features/products/product.routes').then((m) => m.PRODUCT_ROUTES),
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/products/product.routes').then((m) => m.PRODUCT_ROUTES),
   },
 
   {
     path: 'cart',
-    loadChildren: () => import('./features/cart/cart.routes').then((m) => m.CART_ROUTES),
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/cart/cart.routes').then((m) => m.CART_ROUTES),
   },
+
+  {
+    path: 'auth',
+    canActivate: [redirectLoggedInGuard],
+    loadChildren: () =>
+      import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
+
   {
     path: '**',
-    redirectTo: 'products',
+    redirectTo: 'auth',
   },
 ];

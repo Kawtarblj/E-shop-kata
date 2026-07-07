@@ -1,7 +1,7 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { ApiService } from '../../../core/services/api.service';
+import { ApiService } from '@core/services/api.service';
 import { Product } from '../models/product.model';
-import { SearchService } from '../../../core/services/search.service';
+import { SearchService } from '@core/services/search.service';
 
 @Injectable({
   providedIn: 'root',
