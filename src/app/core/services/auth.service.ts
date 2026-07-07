@@ -34,12 +34,27 @@ export function passwordValidator(): ValidatorFn {
 })
 export class AuthService {
   private readonly storageKey = 'auth_user';
-  private readonly expectedEmail = 'admin@example.com';
-  private readonly expectedPassword = 'Admin123';
+  private readonly usersStorageKey = 'auth_users';
+  private readonly defaultUsers = [
+    { email: 'admin@example.com', password: 'Admin123', name: 'Admin' }
+  ];
   private readonly userState = signal<AuthUser | null>(this.loadUser());
 
   readonly user = this.userState.asReadonly();
   readonly isAuthenticated = computed(() => this.userState() !== null);
+
+  constructor() {
+    this.initializeUsers();
+  }
+
+  private initializeUsers(): void {
+    if (typeof window === 'undefined') return;
+    
+    const existingUsers = sessionStorage.getItem(this.usersStorageKey);
+    if (!existingUsers) {
+      sessionStorage.setItem(this.usersStorageKey, JSON.stringify(this.defaultUsers));
+    }
+  }
 
   login(email: string, password: string): boolean {
     const normalizedEmail = email.trim().toLowerCase();
@@ -49,18 +64,68 @@ export class AuthService {
       return false;
     }
 
-    if (normalizedEmail !== this.expectedEmail || normalizedPassword !== this.expectedPassword) {
+    const users = this.getUsers();
+    const user = users.find(u => u.email === normalizedEmail && u.password === normalizedPassword);
+
+    if (!user) {
       return false;
     }
 
-    const user: AuthUser = {
+    const authUser: AuthUser = {
       email: normalizedEmail,
-      name: normalizedEmail.split('@')[0] || 'User',
+      name: user.name,
     };
 
-    this.userState.set(user);
-    this.saveUser(user);
+    this.userState.set(authUser);
+    this.saveUser(authUser);
     return true;
+  }
+
+  register(email: string, password: string, name: string): { success: boolean; message: string } {
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedPassword = password.trim();
+    const normalizedName = name.trim();
+
+    if (!normalizedEmail || !normalizedPassword || !normalizedName) {
+      return { success: false, message: 'All fields are required' };
+    }
+
+    if (!this.validatePassword(normalizedPassword)) {
+      return { success: false, message: 'Password must start with uppercase and contain at least one digit' };
+    }
+
+    if (this.isEmailExists(normalizedEmail)) {
+      return { success: false, message: 'Email already registered' };
+    }
+
+    const newUser = { email: normalizedEmail, password: normalizedPassword, name: normalizedName };
+    const users = this.getUsers();
+    users.push(newUser);
+    this.saveUsers(users);
+
+    return { success: true, message: 'Registration successful. You can now login.' };
+  }
+
+  private isEmailExists(email: string): boolean {
+    const users = this.getUsers();
+    return users.some(u => u.email === email);
+  }
+
+  private getUsers(): Array<{ email: string; password: string; name: string }> {
+    if (typeof window === 'undefined') return [];
+
+    try {
+      const data = sessionStorage.getItem(this.usersStorageKey);
+      return data ? JSON.parse(data) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private saveUsers(users: Array<{ email: string; password: string; name: string }>): void {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem(this.usersStorageKey, JSON.stringify(users));
+    }
   }
 
   private validatePassword(password: string): boolean {

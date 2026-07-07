@@ -45,9 +45,10 @@ export class App implements OnInit {
       });
   }
 
-  protected onSearch(): void {
-    this.searchService.setSearch(this.searchTerm);
-  }
+ protected onSearch(): void {
+  this.searchService.setSearch(this.searchTerm);
+  this.router.navigate(['/products']);
+}
 
   protected logout(): void {
     this.authService.logout();

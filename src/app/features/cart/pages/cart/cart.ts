@@ -16,4 +16,9 @@ export class CartPage {
   goBack(): void {
     this.location.back();
   }
+
+  onCheckout(): void {
+    
+    alert('Procédure de paiement à implémenter');
+  }
 }

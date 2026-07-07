@@ -25,14 +25,19 @@
   "CART": {
     "TITLE": "Mon panier",
     "EMPTY": "Votre panier est vide",
-    "CHECKOUT": "Commander",
-      "PRODUCT": "Produit",
-  "PRICE": "Prix",
-  "QTY": "Qté",
-  "TOTAL": "Total",
-  "ITEMS": "Articles",
-  "PRODUCTS_LIST": "Liste des produits",
-  "CLEAR": "Vider le panier"
+    "CHECKOUT": "Procéder au paiement",
+    "PRODUCT": "Produit",
+    "PRICE": "Prix",
+    "QTY": "Qté",
+    "TOTAL": "Total",
+    "SUBTOTAL": "Sous-total",
+    "SHIPPING": "Livraison",
+    "FREE": "Gratuite",
+    "TAX": "Taxes",
+    "ITEMS": "Articles",
+    "CONTINUE_SHOPPING": "Continuer vos achats",
+    "PRODUCTS_LIST": "Liste des produits",
+    "CLEAR": "Vider le panier"
   },
   "NAV": {
   "PRODUCTS": "Produits",

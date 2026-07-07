@@ -26,14 +26,19 @@
   "CART": {
     "TITLE": "My cart",
     "EMPTY": "Your cart is empty",
-    "CHECKOUT": "Checkout",
+    "CHECKOUT": "Proceed to checkout",
     "PRODUCT": "Product",
-  "PRICE": "Price",
-  "QTY": "Qty",
-  "TOTAL": "Total",
-  "ITEMS": "Items",
-  "PRODUCTS_LIST": "Products list",
-  "CLEAR": "Clear cart"
+    "PRICE": "Price",
+    "QTY": "Qty",
+    "TOTAL": "Total",
+    "SUBTOTAL": "Subtotal",
+    "SHIPPING": "Shipping",
+    "FREE": "Free",
+    "TAX": "Tax",
+    "ITEMS": "Items",
+    "CONTINUE_SHOPPING": "Continue shopping",
+    "PRODUCTS_LIST": "Products list",
+    "CLEAR": "Clear cart"
   },
   "NAV": {
   "PRODUCTS": "Products",

@@ -42,15 +42,23 @@
     </table>
 
     <div class="cart-footer">
-      <h2>
-        {{ 'CART.TOTAL' | translate }}: {{ cart.total() | number: '1.2-2' }} EUR |
-        {{ 'CART.ITEMS' | translate }}: {{ cart.count() }}
-      </h2>
+      <div class="total-section">
+        <span class="label">{{ 'CART.TOTAL' | translate }}</span>
+        <span class="total-amount">{{ cart.total() | number: '1.2-2' }} EUR</span>
+      </div>
 
       <div class="actions">
-        <button type="button" (click)="goBack()">{{ 'CART.PRODUCTS_LIST' | translate }}</button>
-        <button type="button" (click)="cart.clear()">{{ 'CART.CLEAR' | translate }}</button>
+        <button type="button" class="secondary" (click)="goBack()">
+          ← {{ 'CART.CONTINUE_SHOPPING' | translate }}
+        </button>
+        <button type="button" class="primary" (click)="onCheckout()">
+          {{ 'CART.CHECKOUT' | translate }}
+        </button>
       </div>
+
+      <button type="button" class="clear-cart" (click)="cart.clear()">
+        {{ 'CART.CLEAR' | translate }}
+      </button>
     </div>
   }
 </section>

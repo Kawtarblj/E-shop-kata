@@ -1,0 +1,106 @@
+<section class="auth-page">
+  <div class="auth-panel">
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="register()">
+      <p class="eyebrow">Create Account</p>
+      <h1>Sign Up</h1>
+
+      <label>
+        Full Name
+        <input
+          type="text"
+          name="name"
+          formControlName="name"
+          required
+        />
+      </label>
+      @if (form.get('name')?.touched && form.get('name')?.invalid) {
+        <p class="error-message">
+          @if (form.get('name')?.hasError('required')) {
+            Name is required
+          } @else if (form.get('name')?.hasError('minlength')) {
+            Name must be at least 2 characters
+          }
+        </p>
+      }
+
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          autocomplete="email"
+          formControlName="email"
+          required
+        />
+      </label>
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+        <p class="error-message">
+          @if (form.get('email')?.hasError('required')) {
+            Email is required
+          } @else if (form.get('email')?.hasError('email')) {
+            Please enter a valid email
+          }
+        </p>
+      }
+
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          formControlName="password"
+          required
+          minlength="4"
+        />
+      </label>
+      @if (form.get('password')?.touched && form.get('password')?.invalid) {
+        <p class="error-message">
+          @if (form.get('password')?.hasError('required')) {
+            Password is required
+          } @else if (form.get('password')?.hasError('minlength')) {
+            Password must be at least 4 characters
+          } @else if (form.get('password')?.hasError('noUppercaseStart')) {
+            Password must start with an uppercase letter
+          } @else if (form.get('password')?.hasError('noDigit')) {
+            Password must contain at least one digit
+          }
+        </p>
+      }
+
+      <label>
+        Confirm Password
+        <input
+          type="password"
+          name="confirmPassword"
+          autocomplete="new-password"
+          formControlName="confirmPassword"
+          required
+        />
+      </label>
+      @if (form.get('confirmPassword')?.touched && form.get('confirmPassword')?.invalid) {
+        <p class="error-message">
+          @if (form.get('confirmPassword')?.hasError('required')) {
+            Please confirm your password
+          } @else if (form.get('confirmPassword')?.hasError('passwordMismatch')) {
+            Passwords do not match
+          }
+        </p>
+      }
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      @if (success()) {
+        <p class="success">{{ success() }}</p>
+      }
+
+      <button type="submit" [disabled]="form.invalid">Sign Up</button>
+
+      <p class="login-link">
+        Already have an account? <a routerLink="/auth">Login here</a>
+      </p>
+    </form>
+  </div>
+</section>

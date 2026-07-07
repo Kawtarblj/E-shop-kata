@@ -13,7 +13,11 @@ export class CartService {
     this.itemsState().reduce((sum, item) => sum + item.price * item.quantity, 0),
   );
 
-  readonly count = computed(() => this.itemsState().reduce((sum, item) => sum + item.quantity, 0));
+  readonly count = computed(() => this.itemsState().length);
+
+  readonly quantityTotal = computed(() => 
+    this.itemsState().reduce((sum, item) => sum + item.quantity, 0)
+  );
 
   private loadFromStorage(): CartItem[] {
     try {
@@ -38,7 +42,7 @@ export class CartService {
       const existing = list.find((item) => item.id === product.id);
       const newList = existing
         ? list.map((item) =>
-            item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
+            item.id === product.id ? { ...item, quantity:Math.min(item.quantity + 1, 100)  } : item,
           )
         : [...list, { ...product, quantity: 1 }];
 
@@ -50,7 +54,7 @@ export class CartService {
   decrease(productId: number): void {
     this.itemsState.update((list) => {
       const newList = list
-        .map((item) => (item.id === productId ? { ...item, quantity: item.quantity - 1 } : item))
+        .map((item) => (item.id === productId ? { ...item, quantity: Math.max(item.quantity - 1, 1) } : item))
         .filter((item) => item.quantity > 0);
 
       this.saveToStorage(newList);
