@@ -1,0 +1,153 @@
+<div class="checkout-container">
+
+  <!-- LINE DE PAIMENT  -->
+  <div class="checkout-steps">
+    <span [class.active]="checkoutService.step() === 'shipping'">1. {{ 'CHECKOUT.STEPS.SHIPPING' | translate }}</span>
+    <span [class.active]="checkoutService.step() === 'payment'">2. {{ 'CHECKOUT.STEPS.PAYMENT' | translate }}</span>
+    <span [class.active]="checkoutService.step() === 'review'">3. {{ 'CHECKOUT.STEPS.REVIEW' | translate }}</span>
+  </div>
+
+  <!--  1 : Livraison -->
+  @if (checkoutService.step() === 'shipping') {
+    <form [formGroup]="shippingForm" (ngSubmit)="submitShipping()" class="checkout-form">
+      <h2>{{ 'CHECKOUT.SHIPPING.TITLE' | translate }}</h2>
+
+      <div class="field">
+        <input formControlName="fullName" [placeholder]="'CHECKOUT.SHIPPING.FULL_NAME' | translate" />
+        @if (shippingForm.get('fullName')?.touched && shippingForm.get('fullName')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.FULL_NAME' | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <input formControlName="street" [placeholder]="'CHECKOUT.SHIPPING.STREET' | translate" />
+        @if (shippingForm.get('street')?.touched && shippingForm.get('street')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.STREET' | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <input formControlName="city" [placeholder]="'CHECKOUT.SHIPPING.CITY' | translate" />
+        @if (shippingForm.get('city')?.touched && shippingForm.get('city')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.REQUIRED' | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <input formControlName="postalCode" [placeholder]="'CHECKOUT.SHIPPING.POSTAL_CODE' | translate" />
+        @if (shippingForm.get('postalCode')?.touched && shippingForm.get('postalCode')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.POSTAL_CODE' | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <input formControlName="country" [placeholder]="'CHECKOUT.SHIPPING.COUNTRY' | translate" />
+        @if (shippingForm.get('country')?.touched && shippingForm.get('country')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.REQUIRED' | translate }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <input formControlName="phone" [placeholder]="'CHECKOUT.SHIPPING.PHONE' | translate" />
+        @if (shippingForm.get('phone')?.touched && shippingForm.get('phone')?.invalid) {
+          <span class="error">{{ 'CHECKOUT.ERRORS.PHONE' | translate }}</span>
+        }
+      </div>
+
+      <button type="submit" [disabled]="shippingForm.invalid">{{ 'CHECKOUT.ACTIONS.CONTINUE' | translate }}</button>
+    </form>
+  }
+
+  <!-- Étape 2 : Paiement -->
+  @if (checkoutService.step() === 'payment') {
+    <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()" class="checkout-form">
+      <h2>{{ 'CHECKOUT.PAYMENT.TITLE' | translate }}</h2>
+
+      <div class="payment-method">
+        <label>
+          <input type="radio" formControlName="method" value="card" /> {{ 'CHECKOUT.PAYMENT.CARD' | translate }}
+        </label>
+        <label>
+          <input type="radio" formControlName="method" value="paypal" /> {{ 'CHECKOUT.PAYMENT.PAYPAL' | translate }}
+        </label>
+      </div>
+
+      @if (paymentForm.get('method')?.value === 'card') {
+        <div class="field">
+          <input formControlName="cardNumber" [placeholder]="'CHECKOUT.PAYMENT.CARD_NUMBER' | translate" maxlength="16" />
+          @if (paymentForm.get('cardNumber')?.touched && paymentForm.get('cardNumber')?.invalid) {
+            <span class="error">{{ 'CHECKOUT.ERRORS.CARD_NUMBER' | translate }}</span>
+          }
+        </div>
+
+        <div class="card-row">
+          <div class="field">
+            <input formControlName="expiryDate" placeholder="MM/AA" />
+            @if (paymentForm.get('expiryDate')?.touched && paymentForm.get('expiryDate')?.invalid) {
+              <span class="error">{{ 'CHECKOUT.ERRORS.EXPIRY_DATE' | translate }}</span>
+            }
+          </div>
+
+          <div class="field">
+            <input formControlName="cvv" placeholder="CVV" maxlength="4" />
+            @if (paymentForm.get('cvv')?.touched && paymentForm.get('cvv')?.invalid) {
+              <span class="error">{{ 'CHECKOUT.ERRORS.CVV' | translate }}</span>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="checkout-actions">
+        <button type="button" (click)="checkoutService.goToStep('shipping')">{{ 'CHECKOUT.ACTIONS.BACK' | translate }}</button>
+        <button type="submit" [disabled]="paymentForm.invalid">{{ 'CHECKOUT.ACTIONS.CONTINUE' | translate }}</button>
+      </div>
+    </form>
+  }
+
+  <!-- Étape 3 : Récapitulatif -->
+  @if (checkoutService.step() === 'review') {
+    <div class="checkout-review">
+      <h2>{{ 'CHECKOUT.REVIEW.TITLE' | translate }}</h2>
+
+      <div class="review-section">
+        <h3>{{ 'CHECKOUT.STEPS.SHIPPING' | translate }}</h3>
+        <p>{{ shippingForm.value.fullName }}</p>
+        <p>{{ shippingForm.value.street }}, {{ shippingForm.value.city }}</p>
+        <p>{{ shippingForm.value.postalCode }}, {{ shippingForm.value.country }}</p>
+        <p>{{ shippingForm.value.phone }}</p>
+      </div>
+
+      <div class="review-section">
+        <h3>{{ 'CHECKOUT.STEPS.PAYMENT' | translate }}</h3>
+        <p>{{ (paymentForm.value.method === 'card' ? 'CHECKOUT.PAYMENT.CARD' : 'CHECKOUT.PAYMENT.PAYPAL') | translate }}</p>
+        @if (paymentForm.value.method === 'card') {
+          <p>**** **** **** {{ paymentForm.value.cardNumber?.slice(-4) }}</p>
+        }
+      </div>
+
+      <div class="checkout-actions">
+        <button type="button" (click)="checkoutService.goToStep('payment')">{{ 'CHECKOUT.ACTIONS.BACK' | translate }}</button>
+        <button
+          (click)="confirmOrder()"
+          [disabled]="checkoutService.processing()">
+          @if (checkoutService.processing()) {
+            {{ 'CHECKOUT.ACTIONS.PROCESSING' | translate }}
+          } @else {
+            {{ 'CHECKOUT.ACTIONS.CONFIRM' | translate }}
+          }
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Étape 4 : Confirmation -->
+  @if (checkoutService.step() === 'confirmation') {
+    <div class="checkout-confirmation">
+      <h2>✅ {{ 'CHECKOUT.CONFIRMATION.TITLE' | translate }}</h2>
+      <p>{{ 'CHECKOUT.CONFIRMATION.ORDER_NUMBER' | translate }} : {{ checkoutService.order()?.id }}</p>
+      <p>{{ 'CHECKOUT.CONFIRMATION.TOTAL' | translate }} : {{ checkoutService.order()?.total | number: '1.2-2' }} EUR</p>
+      <a routerLink="/products">{{ 'CHECKOUT.CONFIRMATION.CONTINUE_SHOPPING' | translate }}</a>
+    </div>
+  }
+
+</div>

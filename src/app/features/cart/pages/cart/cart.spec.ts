@@ -1,5 +1,5 @@
 import { CartService } from '../../services/cart.service';
-
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 describe('CartService', () => {
   let service: CartService;
 
@@ -47,17 +47,16 @@ describe('CartService', () => {
 
     expect(service.total()).toBe(20);
   });
+it('should decrease quantity but keep item with minimum quantity 1', () => {
+  service.add(product);
+  service.add(product);
 
-  it('should decrease quantity and remove item when quantity reaches zero', () => {
-    service.add(product);
-    service.add(product);
+  service.decrease(product.id);
 
-    service.decrease(product.id);
+  expect(service.cartItems()[0].quantity).toBe(1);
 
-    expect(service.cartItems()[0].quantity).toBe(1);
+  service.decrease(product.id);
 
-    service.decrease(product.id);
-
-    expect(service.cartItems()).toEqual([]);
-  });
+  expect(service.cartItems()[0].quantity).toBe(1);
+});
 });

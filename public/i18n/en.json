@@ -46,6 +46,55 @@
 },
 "FOOTER": {
   "COPYRIGHT": "{{year}} My E-shop App."
-}
+},
+
+  "CHECKOUT": {
+    "STEPS": {
+      "SHIPPING": "Shipping",
+      "PAYMENT": "Payment",
+      "REVIEW": "Review"
+    },
+    "SHIPPING": {
+      "TITLE": "Shipping address",
+      "FULL_NAME": "Full name",
+      "STREET": "Street",
+      "CITY": "City",
+      "POSTAL_CODE": "Postal code",
+      "COUNTRY": "Country",
+      "PHONE": "Phone number"
+    },
+    "PAYMENT": {
+      "TITLE": "Payment method",
+      "CARD": "Credit card",
+      "PAYPAL": "PayPal",
+      "CARD_NUMBER": "Card number"
+    },
+    "REVIEW": {
+      "TITLE": "Order summary"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Order confirmed",
+      "ORDER_NUMBER": "Order number",
+      "TOTAL": "Total",
+      "CONTINUE_SHOPPING": "Continue shopping"
+    },
+    "ACTIONS": {
+      "CONTINUE": "Continue",
+      "BACK": "Back",
+      "CONFIRM": "Confirm order",
+      "PROCESSING": "Processing..."
+    },
+    "ERRORS": {
+      "REQUIRED": "Field required",
+      "FULL_NAME": "Required (min. 3 characters)",
+      "STREET": "Required (min. 5 characters)",
+      "POSTAL_CODE": "Invalid postal code",
+      "PHONE": "Invalid phone number",
+      "CARD_NUMBER": "Invalid card number",
+      "EXPIRY_DATE": "Expected format: MM/YY",
+      "CVV": "Invalid CVV"
+    }
+  }
+
   
 }

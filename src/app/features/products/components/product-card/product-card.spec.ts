@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Product } from '../../models/product.model';
 import { ProductCard } from './product-card';
-
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { provideTranslateService } from '@ngx-translate/core';
 describe('ProductCard', () => {
   let component: ProductCard;
   let fixture: ComponentFixture<ProductCard>;
@@ -17,9 +18,12 @@ describe('ProductCard', () => {
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ProductCard],
-    }).compileComponents();
+  await TestBed.configureTestingModule({
+  imports: [ProductCard],
+  providers: [
+    provideTranslateService()
+  ]
+}).compileComponents();
 
     fixture = TestBed.createComponent(ProductCard);
     component = fixture.componentInstance;

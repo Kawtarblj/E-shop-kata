@@ -23,6 +23,12 @@ export const routes: Routes = [
   },
 
   {
+  path: 'checkout',
+  loadChildren: () =>
+    import('./features/checkout/checkout.routes').then((m) => m.CHECKOUT_ROUTES),
+},
+
+  {
     path: 'auth',
     canActivate: [redirectLoggedInGuard],
     loadChildren: () =>

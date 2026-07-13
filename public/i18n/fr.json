@@ -45,7 +45,55 @@
 },
 "FOOTER": {
   "COPYRIGHT": "{{year}} Mon E-shop App."
-}
+},
+
+  "CHECKOUT": {
+    "STEPS": {
+      "SHIPPING": "Livraison",
+      "PAYMENT": "Paiement",
+      "REVIEW": "Récapitulatif"
+    },
+    "SHIPPING": {
+      "TITLE": "Adresse de livraison",
+      "FULL_NAME": "Nom complet",
+      "STREET": "Rue",
+      "CITY": "Ville",
+      "POSTAL_CODE": "Code postal",
+      "COUNTRY": "Pays",
+      "PHONE": "Téléphone"
+    },
+    "PAYMENT": {
+      "TITLE": "Moyen de paiement",
+      "CARD": "Carte bancaire",
+      "PAYPAL": "PayPal",
+      "CARD_NUMBER": "Numéro de carte"
+    },
+    "REVIEW": {
+      "TITLE": "Récapitulatif de la commande"
+    },
+    "CONFIRMATION": {
+      "TITLE": "Commande confirmée",
+      "ORDER_NUMBER": "Numéro de commande",
+      "TOTAL": "Total",
+      "CONTINUE_SHOPPING": "Continuer mes achats"
+    },
+    "ACTIONS": {
+      "CONTINUE": "Continuer",
+      "BACK": "Retour",
+      "CONFIRM": "Confirmer la commande",
+      "PROCESSING": "Traitement..."
+    },
+    "ERRORS": {
+      "REQUIRED": "Champ requis",
+      "FULL_NAME": "Champ requis (min. 3 caractères)",
+      "STREET": "Champ requis (min. 5 caractères)",
+      "POSTAL_CODE": "Code postal invalide",
+      "PHONE": "Numéro invalide",
+      "CARD_NUMBER": "Numéro de carte invalide",
+      "EXPIRY_DATE": "Format MM/AA requis",
+      "CVV": "CVV invalide"
+    }
+  }
 
   
 }
