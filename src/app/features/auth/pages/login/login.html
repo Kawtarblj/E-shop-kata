@@ -1,4 +1,8 @@
 <section class="auth-page">
+
+  <div class="theme-button">
+    <app-theme-switcher></app-theme-switcher>
+  </div>
   <div class="auth-panel">
     @if (isAuthenticated()) {
       <div class="auth-state">
@@ -15,7 +19,7 @@
       <form class="auth-form" [formGroup]="form" (ngSubmit)="login()">
         <p class="eyebrow">Authentication</p>
         <h1>Login</h1>
-
+ 
         <label>
           Email
           <input

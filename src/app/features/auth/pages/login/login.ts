@@ -3,11 +3,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, passwordValidator } from '@core/services/auth.service';
-
+import { ThemeSwitcher } from '../../../../shared/components/theme-switcher/theme-switcher';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink,ThemeSwitcher],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
