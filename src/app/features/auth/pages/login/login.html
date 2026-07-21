@@ -20,16 +20,7 @@
         <p class="eyebrow">Authentication</p>
         <h1>Login</h1>
  
-        <label>
-          Email
-          <input
-            type="email"
-            name="email"
-            autocomplete="email"
-            formControlName="email"
-            required
-          />
-        </label>
+        <label> Email <input type="email"  name="email" autocomplete="email"   formControlName="email"  required /> </label>
         @if (form.get('email')?.touched && form.get('email')?.invalid) {
           <p class="error-message">
             @if (form.get('email')?.hasError('required')) {
@@ -51,6 +42,10 @@
             minlength="4"
           />
         </label>
+     <div class="remember-me">
+        <input  type="checkbox" id="rememberMe" formControlName="rememberMe">
+        <label for="rememberMe"> Remember me</label>
+       </div>
         @if (form.get('password')?.touched && form.get('password')?.invalid) {
           <p class="error-message">
             @if (form.get('password')?.hasError('required')) {

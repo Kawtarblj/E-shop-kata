@@ -1,0 +1,39 @@
+:host {
+
+  display:flex;
+
+}
+
+
+
+.theme-btn {
+
+  background: var(--primary-color);
+
+  color:white;
+
+  border:none;
+
+  border-radius:10px;
+
+  padding:10px 16px;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s ease;
+
+
+
+  &:hover {
+
+    background:var(--button-hover);
+
+    transform:translateY(-2px);
+
+  }
+
+}

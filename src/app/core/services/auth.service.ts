@@ -4,6 +4,13 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export interface AuthUser {
   email: string;
   name: string;
+  password?: string;
+   phone: string;
+  address: string;
+  avatar: string;
+  createdAt: Date;
+  role: string;
+  
 }
 
 export function passwordValidator(): ValidatorFn {
@@ -33,7 +40,8 @@ export function passwordValidator(): ValidatorFn {
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly storageKey = 'auth_user';
+ private readonly storageKey = 'auth_user';
+private readonly rememberKey = 'remember_me';
   private readonly usersStorageKey = 'auth_users';
   private readonly defaultUsers = [
     { email: 'admin@example.com', password: 'Admin123', name: 'Admin' }
@@ -56,7 +64,7 @@ export class AuthService {
     }
   }
 
-  login(email: string, password: string): boolean {
+  login(email: string, password: string , rememberMe: boolean): boolean {
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedPassword = password.trim();
 
@@ -74,11 +82,19 @@ export class AuthService {
     const authUser: AuthUser = {
       email: normalizedEmail,
       name: user.name,
-    };
+      phone: '',
+      address: '',
+      avatar: 'assets/avatar.png',
+      createdAt: new Date(),
+      role: 'USER'
+    
 
-    this.userState.set(authUser);
-    this.saveUser(authUser);
-    return true;
+    };
+this.userState.set(authUser);
+
+this.saveUser(authUser, rememberMe);
+
+return true;
   }
 
   register(email: string, password: string, name: string): { success: boolean; message: string } {
@@ -150,26 +166,91 @@ export class AuthService {
     this.clearUser();
   }
 
-  private loadUser(): AuthUser | null {
-    try {
-      if (typeof window === 'undefined') return null;
+ private loadUser(): AuthUser | null {
 
-      const data = sessionStorage.getItem(this.storageKey);
-      return data ? JSON.parse(data) : null;
-    } catch {
+  try {
+
+    if (typeof window === 'undefined') {
       return null;
     }
+
+
+    const rememberMe =
+      localStorage.getItem(this.rememberKey) === 'true';
+
+
+    const storage =
+      rememberMe ? localStorage : sessionStorage;
+
+
+    const data = storage.getItem(this.storageKey);
+
+
+    console.log('Remember me:', rememberMe);
+    console.log('Stored user:', data);
+
+
+    return data ? JSON.parse(data) : null;
+
+
+  } catch {
+
+    return null;
+  }
+}
+
+private saveUser(
+  user: AuthUser,
+  rememberMe: boolean
+): void {
+
+  if (typeof window === 'undefined') {
+    return;
   }
 
-  private saveUser(user: AuthUser): void {
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem(this.storageKey, JSON.stringify(user));
-    }
+
+  const storage = rememberMe 
+    ? localStorage 
+    : sessionStorage;
+
+
+  storage.setItem(
+    this.storageKey,
+    JSON.stringify(user)
+  );
+
+
+  localStorage.setItem(
+    this.rememberKey,
+    JSON.stringify(rememberMe)
+  );
+}
+
+ private clearUser(): void {
+
+  if(typeof window !== 'undefined') {
+
+    sessionStorage.removeItem(this.storageKey);
+    localStorage.removeItem(this.storageKey);
+    localStorage.removeItem(this.rememberKey);
+
+  }
+}
+private userSignal = signal<AuthUser | null>(null);
+
+
+updateAvatar(avatar: string) {
+
+  const currentUser = this.user();
+
+  if(currentUser) {
+
+    this.userSignal.set({
+      ...currentUser,
+      avatar
+    });
+
   }
 
-  private clearUser(): void {
-    if (typeof window !== 'undefined') {
-      sessionStorage.removeItem(this.storageKey);
-    }
-  }
+}
 }

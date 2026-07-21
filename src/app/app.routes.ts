@@ -34,9 +34,25 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
-
   {
+ path: 'profile',
+ loadComponent: () =>
+   import('./features/profile/profile')
+   .then(m => m.Profile)
+},{
+ path: 'profile/edit',
+ loadComponent: () =>
+   import('./features/profile/edit-profile/edit-profile')
+   .then(m => m.EditProfile)
+},
+{
+ path: 'profile/change-password',
+ loadComponent: () =>
+   import('./features/profile/change-password/change-password')
+   .then(m => m.ChangePassword)
+},
+ {
     path: '**',
     redirectTo: 'auth',
-  },
+  }
 ];

@@ -27,28 +27,42 @@ export class LoginPage {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(4), passwordValidator()]],
+      rememberMe: [false]
     });
   }
 
   login(): void {
-    this.error.set(null);
+  this.error.set(null);
 
-    if (this.form.invalid) {
-      return;
-    }
-
-    const loggedIn = this.auth.login(this.form.get('email')?.value, this.form.get('password')?.value);
-
-    if (!loggedIn) {
-      this.error.set('Invalid email or password.');
-      return;
-    }
-
-    void this.router.navigateByUrl('/products', {
-      state: { welcome: true },
-    });
+  if (this.form.invalid) {
+    return;
   }
 
+  const {
+    email,
+    password,
+    rememberMe
+  } = this.form.value;
+
+
+  const loggedIn = this.auth.login(
+    email,
+    password,
+    rememberMe
+  );
+
+
+  if (!loggedIn) {
+    this.error.set('Invalid email or password.');
+    return;
+  }
+
+
+  void this.router.navigateByUrl('/products', {
+    state: { welcome: true },
+  });
+  console.log(this.form.value);
+}
   logout(): void {
     this.auth.logout();
     this.form.reset();

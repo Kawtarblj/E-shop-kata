@@ -10,6 +10,7 @@ import { LanguageService } from './core/services/language.service';
 import { LanguageSwitcher } from './shared/components/language-switcher/language-switcher';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ThemeSwitcher } from './shared/components/theme-switcher/theme-switcher';
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -54,4 +55,8 @@ export class App implements OnInit {
   protected logout(): void {
     this.authService.logout();
   }
+  showMenu = signal(false);
+  toggleMenu() {
+  this.showMenu.update(value => !value);
+}
 }

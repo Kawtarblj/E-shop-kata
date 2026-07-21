@@ -1,0 +1,76 @@
+<div class="profile-card">
+
+  <div class="avatar-container">
+
+  <label class="avatar-upload">
+
+    <div class="overlay">
+      📷
+    </div>
+
+
+    <input
+      type="file"
+      accept="image/*"
+      (change)="uploadAvatar($event)"
+    />
+
+  </label>
+
+</div>
+
+  <h2>
+    {{ user()?.name }}
+  </h2>
+
+
+  <div class="info">
+
+    <p>
+      <strong>Email :</strong>
+      {{ user()?.email }}
+    </p>
+
+
+    <p>
+      <strong>Téléphone :</strong>
+      {{ user()?.phone }}
+    </p>
+
+
+    <p>
+      <strong>Adresse :</strong>
+      {{ user()?.address }}
+    </p>
+
+
+    <p>
+      <strong>Date création :</strong>
+      {{ user()?.createdAt }}
+    </p>
+
+
+    <p>
+      <strong>Rôle :</strong>
+      {{ user()?.role }}
+    </p>
+
+  </div>
+
+
+
+  <div class="profile-actions">
+
+    <button routerLink="edit">
+      Modifier le profil
+    </button>
+
+
+    <button routerLink="change-password">
+      Changer mot de passe
+    </button>
+
+  </div>
+
+
+</div>

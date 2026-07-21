@@ -34,7 +34,7 @@ export class ProductList implements OnInit {
   readonly welcomeName = signal('there');
 
     ngOnInit() {
-    this.welcomeName.set(this.auth.user()?.name ?? 'there');
+    this.welcomeName.set(this.auth.user()?.name?? 'there');
   }
   constructor() {
     this.productService.getProducts();

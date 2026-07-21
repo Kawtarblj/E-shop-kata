@@ -17,18 +17,34 @@
     <nav class="nav">
       <a routerLink="/products" routerLinkActive="active">{{ 'NAV.PRODUCTS' | translate }}</a>
       <a routerLink="/cart" routerLinkActive="active">
+       
         {{ 'NAV.CART' | translate }} <span class="badge">{{ cartCount() }}</span>
       </a>
+       
       @if (isAuthenticated()) {
-        <button class="nav-button" type="button" (click)="logout()">
-          {{ 'AUTH.LOGOUT' | translate }}
-        </button>
-      } @else {
-        <a routerLink="/auth" routerLinkActive="active">{{ 'AUTH.LOGIN' | translate }}</a>
-      }
+
+      <div class="user-menu">
+        <button  type="button"   class="profile-btn" (click)="toggleMenu()"> Profile ▼</button>
+
+       @if (showMenu()) {
+         <div class="dropdown">
+           <a routerLink="/profile"  (click)="showMenu.set(false)">  My Profile</a>
+          <button type="button"   (click)="logout(); showMenu.set(false)"> Logout </button>
+         </div>
+    }  </div>
+
+
+} @else {
+
+  <a routerLink="/auth" routerLinkActive="active">
+    {{ 'AUTH.LOGIN' | translate }}
+  </a>
+
+}
     </nav>
     <app-theme-switcher />
     <app-language-switcher></app-language-switcher>
+   
   </header>
 }
 
